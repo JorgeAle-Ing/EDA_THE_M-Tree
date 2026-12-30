@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol M interactivo</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header><h1>Árbol M interactivo</h1><button id="limpiar">Limpiar todo</button></header>
+<nav>
+  <div class="grupo"><b>Insertar</b>
+    <label>M <input id="M" type="number" min="2" value="3"></label>
+    <label>Métrica <select id="metrica"><option value="euclidiana">Euclidiana</option><option value="manhattan">Manhattan</option></select></label>
+    <label>Cantidad <input id="cantidad" type="number" min="1" value="10"></label>
+    <button id="generar">Agregar objetos</button>
+    <button id="ejemplo">Cargar ejemplo</button>
+  </div>
+  <div class="grupo"><b>Buscar</b>
+    <select id="busqueda" aria-label="Tipo de búsqueda"><option value="rango">Por rango</option><option value="knn">k vecinos</option></select>
+    <label>Radio <input id="radio" type="number" min="0" value="15"></label>
+    <label>k <input id="k" type="number" min="1" value="3"></label>
+    <button id="buscar">Buscar</button>
+  </div>
+  <div class="grupo"><b>Poda</b>
+    <label><input id="podaPadre" type="checkbox" checked> Distancia al padre</label>
+    <label><input id="podaRadio" type="checkbox" checked> Radio de cobertura</label>
+  </div>
+  <div class="grupo"><b>Animación</b>
+    <label><input id="animar" type="checkbox" checked> Activada</label>
+    <label>Velocidad <input id="velocidad" type="range" min="1" max="10" value="5"></label>
+    <button id="pausa">Pausar</button><button id="paso">Un paso</button><button id="fin">Saltar</button>
+  </div>
+</nav>
+<p id="narra" role="status"></p>
+<main>
+  <section>
+    <h2>Regiones</h2>
+    <label><input type="radio" name="clic" value="insertar" checked> Clic inserta</label>
+    <label><input type="radio" name="clic" value="consultar"> Clic busca</label>
+    <canvas id="mapa" width="800" height="800" aria-label="Regiones del árbol M"></canvas>
+  </section>
+  <section>
+    <h2>Árbol</h2>
+    <p class="leyenda"><span class="v">recorrido</span><span class="p">poda por padre</span><span class="r">poda por radio</span><span class="s">resultado</span></p>
+    <div id="arbol"></div>
+    <ol id="bitacora" aria-label="Pasos del algoritmo"></ol>
+  </section>
+</main>
+<p id="resumen"></p>
+<section class="eval">
+  <h2>Evaluación experimental: árbol M frente a búsqueda lineal</h2>
+  <label>Tamaños N <input id="tamanos" value="2000, 5000, 10000"></label>
+  <button id="evaluar">Ejecutar</button>
+  <div id="evaluacion"></div>
+</section>
+<script src="arbol_m.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
